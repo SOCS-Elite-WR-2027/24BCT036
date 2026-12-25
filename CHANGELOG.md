@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a9291c8] - 2026-12-25 15:58:37 IST
+
+- **Progression**: `1e96872` --> `05ec62b` --> `a9291c8`
+- **Old Commit Hash**: `1e96872` (changelog commit: `05ec62b`)
+- **New Commit Hash**: `a9291c8`
+- **Timestamp (IST)**: `2026-12-25 15:58:37 IST`
+- **Commit Message**: `feat(m2): add structured equipment checklist screen with notes and save`
+
+### Progression Summary
+Completed Milestone 2 with the structured equipment ChecklistScreen: site and equipment selection, category-aware Pass/Caution/Fail prompts with critical badges, issue notes, linked damage photo thumbnails, live inspection rating and Save inspection wired to offline persistence. Added PhotoThumbnailStrip plus widget test; captured assets/screenshots/02-checklist.png. Resolved a OneDrive cloud-placeholder lock on generated build/ by redirecting it to a local temp junction so Flutter can run on Chrome. flutter analyze clean and flutter test passed (11 tests).
+
+### Keylogger Report
+Latest keylog setup/keylogger/Windows/logs/2026-12-25__15-00-45.log records the user message 'check the git push rejection fix the issues safely. verify all flutter test run the application in chrome', Chrome navigation to localhost and the playgroundlens - Google Chrome window, followed by 'yes'. These keystrokes correspond to verifying the push, running tests and approving the M2 checklist checkpoint.
+
+---
+
 ## [1e96872] - 2026-12-25 15:34:47 IST
 
 - **Progression**: `c83b363` --> `ae619a6` --> `1e96872`

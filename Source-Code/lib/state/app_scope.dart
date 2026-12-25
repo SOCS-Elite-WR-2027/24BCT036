@@ -1,9 +1,17 @@
-﻿// PlaygroundLens skeleton: state\app_scope.dart
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
 
-class AppScope extends StatelessWidget {
-  const AppScope({super.key});
+import 'app_controller.dart';
 
-  @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
+class AppScope extends InheritedNotifier<AppController> {
+  const AppScope({
+    super.key,
+    required AppController controller,
+    required super.child,
+  }) : super(notifier: controller);
+
+  static AppController of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
+    assert(scope?.notifier != null, 'AppScope missing above this widget');
+    return scope!.notifier!;
+  }
 }

@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c83b363] - 2026-12-25 15:29:04 IST
+
+- **Progression**: `76b0ba8` --> `36bb95c` --> `c83b363`
+- **Old Commit Hash**: `76b0ba8` (changelog commit: `36bb95c`)
+- **New Commit Hash**: `c83b363`
+- **Timestamp (IST)**: `2026-12-25 15:29:04 IST`
+- **Commit Message**: `feat(m1): add Material 3 theme, models, state shell and dashboard`
+
+### Progression Summary
+Implemented Milestone 1: Material 3 light/dark theme with SafetyColors extension, full JSON-serializable models and first-launch seed data. Added AppController/AppScope state, a 4-tab NavigationBar shell, and the Overview dashboard with KPIs, urgent repair alerts, quick actions, site health bars and recent inspections. Screenshot captured at assets/screenshots/01-dashboard.png; flutter analyze clean and flutter test passed (7 tests).
+
+### Keylogger Report
+Latest keylog setup/keylogger/Windows/logs/2026-12-25__15-00-45.log records the GitHub OAuth callback window and opencode messages about Chrome sign-in, 'back to running page', 'what happen' and 'yes'. It also shows PlaygroundLens - Google Chrome active while the dashboard was previewed and captured. These actions correspond to resolving the push and approving this M1 checkpoint.
+
+---
+
 ## [76b0ba8] - 2026-12-25 15:12:33 IST
 
 - **Progression**: `2aa2362` --> `4419daf` --> `76b0ba8`

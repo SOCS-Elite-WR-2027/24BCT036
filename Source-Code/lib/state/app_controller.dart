@@ -1,6 +1,8 @@
 ﻿import 'package:material_ui/material_ui.dart';
 
 import '../core/utils/id_generator.dart';
+import '../data/local_storage_service.dart';
+import '../data/playground_repository.dart';
 import '../data/seed_data.dart';
 import '../models/checklist_entry.dart';
 import '../models/damage_photo.dart';
@@ -60,10 +62,11 @@ class PlaygroundState {
 }
 
 class AppController extends ChangeNotifier {
-  AppController({PlaygroundState? initialState})
+  AppController({PlaygroundState? initialState, this.repository})
       : _state = initialState ?? PlaygroundState.demo();
 
   PlaygroundState _state;
+  final PlaygroundRepository? repository;
   int _tabIndex = 0;
   String? _statusMessage;
   int _statusRevision = 0;
@@ -149,7 +152,27 @@ class AppController extends ChangeNotifier {
       _state.repairs.where((r) => r.equipmentId == equipmentId).toList();
 
   Future<void> initialize() async {
-    // M1 uses an in-memory demo state; M2 wires offline persistence here.
+    final repo = repository;
+    if (repo == null) return;
+    final stored = await repo.load();
+    if (stored != null) {
+      _state = stored;
+      notifyListeners();
+    } else {
+      await _persist();
+    }
+  }
+
+  Future<void> _persist() async {
+    final repo = repository;
+    if (repo == null) return;
+    try {
+      await repo.save(_state);
+    } on StorageSaveException catch (error) {
+      _statusMessage = error.message;
+      _statusRevision++;
+      notifyListeners();
+    }
   }
 
   void setTab(int index) {
@@ -279,5 +302,6 @@ class AppController extends ChangeNotifier {
     _statusMessage = message;
     _statusRevision++;
     notifyListeners();
+    _persist();
   }
 }
